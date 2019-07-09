@@ -74,14 +74,28 @@ $ vim /etc/dphys-swapfile
 
 # Edit the following lines:
 CONF_SWAPSIZE=1024
+
+# Uncomment the following line:
 CONF_SWAPFILE=/var/swap
 ```
 Then proceed to build the catkin workspace:
 
 ```sh
 $ cd ~/ros_catkin_ws/
-$ sudo ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release --install-space /opt/ros/kinetic
+$ sudo ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release --install-space /opt/ros/kinetic -j2
 
 # After installation, append the source command to the bashrc file:
 $ echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+```
+
+After the installation, remove the swap memory by changing _/etc/dphys-swapfile_ back to its original form:
+
+```sh
+$ vim /etc/dphys-swapfile
+
+# Edit the following line:
+CONF_SWAPSIZE=100
+
+# Comment the following line:
+# CONF_SWAPFILE=/var/swap
 ```
