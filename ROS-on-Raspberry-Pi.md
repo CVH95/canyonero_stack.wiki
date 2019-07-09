@@ -1,4 +1,4 @@
-# 1.1. Checking distros.
+# 2.1. Checking distros.
 
 To check what Raspbian release is installed:
 
@@ -15,11 +15,11 @@ SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
 BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
 ```
 
-# 1.2. Installing ROS on Raspberry Pi.
+# 2.2. Installing ROS on Raspberry Pi.
 
 The guide assumes that Stretch is the Raspbian release used and Kinetic is the ROS distro to be installed. 
 
-## 1.2.1. Required software packages.
+## 2.2.1. Required software packages.
 
 ```sh
 $ sudo apt-get install dirmngr
@@ -35,7 +35,7 @@ $ sudo rosdep init
 $ rosdep update
 ```
 
-## 1.2.2. Installation.
+## 2.2.2. Installation.
 
 If the full ROS distribution is wanted, install `rosinstall_generator desktop`, otherwise choose `rosinstall_generator ros_comm` (recommended option for Raspberry Pi). ROS comm only installs the essential packages and communication libraries, avoiding GUI tools that consume a lot of space.
 
@@ -47,7 +47,7 @@ $ rosinstall_generator ros_comm --rosdistro kinetic --deps --wet-only --tar > ki
 $ wstool init src kinetic-ros_comm-wet.rosinstall
 ```
 
-## 1.2.3. Dependencies.
+## 2.2.3. Dependencies.
 
 Some dependencies must be built from source.
 
@@ -65,7 +65,7 @@ $ cd ~/ros_catkin_ws
 $ rosdep install -y --from-paths src --ignore-src --rosdistro kinetic -r --os=debian:stretch
 ```
 
-## 1.2.4. Building the catkin workspace.
+## 2.2.4. Building the catkin workspace.
 
 Add swap space to the RPi to increase RAM space and avoid **_internal compilation error_**. 
 
