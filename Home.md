@@ -5,4 +5,4 @@ Welcome to the Canyonero wiki!
    1. Robot Design.
    2. ROS on Raspberry Pi.
    3. Basic commands.
-   4. ROS laptop-robot communication.
+   4. ROS network (laptop-robot communication).
