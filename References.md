@@ -5,6 +5,7 @@
 ## Basic Commands
 
  - [GPIO Code Samples](https://elinux.org/RPi_GPIO_Code_Samples#Direct_register_access)
+ - Add [WiringPi](https://stackoverflow.com/questions/30424236/add-wiringpi-lib-to-cmake-on-raspberrypi) to CMakeLists.txt.
 
 ## Hardware
 
