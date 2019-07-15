@@ -11,6 +11,3 @@
 
 ## Hardware
 
-
-## YouTube videos
-
