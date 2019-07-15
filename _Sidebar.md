@@ -4,3 +4,4 @@
 * [Basic Commands](https://github.com/CVH95/Canyonero/wiki/Basic-Commands)
 * [ROS Network](https://github.com/CVH95/Canyonero/wiki/ROS-Network)
 * [References](https://github.com/CVH95/Canyonero/wiki/References)
+* [YouTube](https://github.com/CVH95/Canyonero/wiki/YouTube)
