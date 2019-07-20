@@ -104,4 +104,8 @@ CONF_SWAPSIZE=100
 
 ## 2.3.1. Installing ncurses.
 
+```sh
+$ sudo apt-get install libncurses5-dev libncursesw5-dev
+```
+
 ## 2.3.2. Installing wiringPi.
