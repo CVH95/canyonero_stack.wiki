@@ -99,3 +99,9 @@ CONF_SWAPSIZE=100
 # Comment the following line:
 # CONF_SWAPFILE=/var/swap
 ```
+
+# 2.3. Other packages.
+
+## 2.3.1. Installing ncurses.
+
+## 2.3.2. Installing wiringPi.
