@@ -14,6 +14,22 @@ $ cd ../ # Back to ~/ros_catkin_ws/
 $ sudo ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Release --install-space /opt/ros/kinetic --pkg canyonero_ros_drivers
 ```
 
+If the paths were changed, it is necessary to change them in the **CMakeLists.txt** of **canyonero\_ROS\_drivers**, in the **_target\_link\_libraries()_** command:
+
+```cmake
+## C++ executable: canyonero_ros_drivers_node
+add_executable(canyonero_ros_drivers_node src/ros_drivers.cpp)
+target_link_libraries(canyonero_ros_drivers_node
+   ${catkin_LIBRARIES}
+   ${OpenCV_LIBRARIES}
+   realRosClass
+   /home/pi/Workspace/Canyonero/code/libs/libgpioControl.so
+   /home/pi/Workspace/Canyonero/code/libs/libcamera_driver.so
+   ${wiringPi_LIB}
+   ncurses
+)
+``` 
+
 # 5.2. ROS Network.
 
 ## 5.2.1. Network configuration: 
