@@ -125,4 +125,3 @@ $ sudo python -m pip install --upgrade pip
 $ pip install py-getch
 $ pip install Flask
 ```
-```
