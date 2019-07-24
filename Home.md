@@ -1,5 +1,7 @@
 Welcome to the Canyonero wiki!
 
+This guide assumes that the raspberry pi is running on Raspbian Stretch, and a laptop with Ubuntu 18.04 LTS is also used. Pi's ROS version is Kinetic, and Ubuntu's ROS version is Melodic.
+
 - **Author:** Carlos Viescas Huerta.
 - **Contents:** 
    1. Robot Design.
