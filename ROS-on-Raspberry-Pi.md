@@ -115,3 +115,14 @@ Raspbian distros already come with wiringPi installed. If not, just:
 ```sh
 $ sudo apt-get install wiringpi
 ```
+
+## 2.3.3. Installing Python requirements.
+
+Python libraries required are **Flask** (for the web app) and **getch** (to handle keyboard inputs).
+
+```sh
+$ sudo python -m pip install --upgrade pip
+$ pip install py-getch
+$ pip install Flask
+```
+```
