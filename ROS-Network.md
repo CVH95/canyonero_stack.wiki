@@ -16,7 +16,9 @@ $ sudo ./src/catkin/bin/catkin_make_isolated --install -DCMAKE_BUILD_TYPE=Releas
 
 # 5.2. ROS Network.
 
-## 5.2.1. Set up network: Export ROS IPs for robot and remote laptop.
+## 5.2.1. Network configuration: 
+
+We have to export ROS IPs, hostnames and MASTER URI for robot and remote laptop.
 
 ## 5.2.2. ROS network diagram:
 
