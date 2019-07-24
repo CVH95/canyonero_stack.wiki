@@ -34,7 +34,73 @@ target_link_libraries(canyonero_ros_drivers_node
 
 ## 5.2.1. Network configuration: 
 
-We have to export ROS IPs, hostnames and MASTER URI for robot and remote laptop.
+First of all, Check the IP address of both machines with:
+
+```sh
+$ hostname -I # or, alternatively, use ifconfig
+```
+
+In this case, the robot has IP 192.168.1.100 and the laptop 192.168.1.105.
+
+To connect via WiFi we have to export ROS IPs, hostnames and MASTER URI for the robot and remote laptop. To do so let's start from the **Raspberry Pi**. Add both IP addresses to the known host files:
+
+```sh
+$ sudo vim /etc/hosts
+
+# Add the following lines
+192.168.1.100   canyonero
+192.168.1.105   ulaptop
+
+
+# Check connection:
+$ ping canyonero
+$ ping ulaptop
+```
+
+Then, **open a terminal in the Pi** and type:
+
+```sh
+$ export ROS_HOSTNAME=canyonero
+$ export ROS_MASTER_URI=http://canyonero:11311
+```
+
+And finally, launch `$ roscore`.
+
+Now, in the **laptop:**
+
+To connect to the new ROS MASTER, open a terminal in the laptop and, as before, add the two IP address  to the known hosts file:
+
+```sh
+$ sudo vim /etc/hosts
+
+# Add the following lines
+```sh
+$ sudo vim /etc/hosts
+
+# Add the following lines
+192.168.1.105   ulaptop
+192.168.1.100   canyonero
+
+# Check connection:
+$ ping ulaptop
+$ ping canyonero
+```
+
+Now, export the master (which is the robot's IP address) and the laptop's hostname:
+
+```sh
+$ export ROS_HOSTNAME=ulaptop
+$ export ROS_MASTER_URI=http://canyonero:11311
+```
+
+Finally, check if it is possible to see the list of active ROS topics:
+
+```sh
+$ rostopic list
+
+/rosout
+/rosout_agg
+```
 
 ## 5.2.2. ROS network diagram:
 
