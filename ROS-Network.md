@@ -163,3 +163,7 @@ If you launch the RQT graph in another terminal you should be able to see the ne
 ```sh
 $ rosrun rqt_graph rqt_graph
 ```
+
+![Screenshot](/home/charlie/catkin_ws/src/canyonero_ros_controller/doc/ROS_controller_v1.png/)
+
+ROS keyboard controller (v1.0)
