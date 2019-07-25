@@ -130,19 +130,30 @@ Set up the network as described in **5.2.** Then, from one terminal launch **ros
 ```sh
 $ roscore
 ```
-Check out on the message that ROS_MASTER_URI and ROS_IP have been correctly exported. Then, from another terminal run the drivers:
+Check out on the message that ROS_MASTER_URI and ROS_IP have been correctly exported. Then, launch two terminals and run the drivers:
+
+ - T1 (GPIO):
 
 ```sh
 $ cd ~/ros_catkin_ws/devel_isolated/canyonero_ros_drivers/lib/canyonero_ros_drivers/
-$ ./canyonero_ros_drivers_node
+$ ./canyonero_ros_driver_node
 ```
+
+ - T2 (Camera):
+
+```sh
+$ cd ~/ros_catkin_ws/devel_isolated/canyonero_ros_drivers/lib/canyonero_ros_drivers/
+$ ./canyonero_ros_live_node
+```
+
+Since they were built isolated they need to be ran separated. Currently working on how to install node executables so that the can be used with a launch file.
 
 ### D. On the laptop side:
 
 After **exporting** the MASTER URI:
 
 ```sh 
-$ rosrun canyonero_ros_controller canyonero_ros_controller_node
+$ roslaunch canyonero_ros_controller canyonero_ros_controller.launch
 ```
 
 ### E. RQT graph:
