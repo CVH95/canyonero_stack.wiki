@@ -146,7 +146,22 @@ $ cd ~/ros_catkin_ws/devel_isolated/canyonero_ros_drivers/lib/canyonero_ros_driv
 $ ./canyonero_ros_live_node
 ```
 
-Since they were built isolated they need to be ran separated. Currently working on how to install node executables so that the can be used with a launch file.
+Since they were built isolated they need to be ran separated. **Alternatively**, use:
+
+```sh
+$ cd ros_catkin_ws/src/canyonero_ros_drivers/
+$ sudo chmod 777 run.sh
+$ run.sh
+```
+
+Which will run `$ roscore` automatically and launch new terminals to run the nodes (check out the requirements because _gnome-terminal_ is needed).
+
+If using the _run.sh_ script, after finishing the node you need to kill ROS processes:
+
+```sh
+$ killall -9 roscore
+$ killall -9 rosmaster
+```
 
 ### D. On the laptop side:
 
