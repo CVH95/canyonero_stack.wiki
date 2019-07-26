@@ -125,3 +125,9 @@ $ sudo python -m pip install --upgrade pip
 $ pip install py-getch
 $ pip install Flask
 ```
+
+## 2.3.3. Installing gnome-terminal package.
+
+```sh
+$ sudo apt-get install gnome-terminal
+```
