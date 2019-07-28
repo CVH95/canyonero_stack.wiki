@@ -146,7 +146,18 @@ $ cd ~/ros_catkin_ws/devel_isolated/canyonero_ros_drivers/lib/canyonero_ros_driv
 $ ./canyonero_ros_live_node
 ```
 
-Since they were built isolated they need to be ran separated. **Alternatively**, use:
+Since they were built isolated they need to be ran separated. In order to make it easier, it is possible to create _aliases_ for these commands:
+
+```sh
+$ sudo vim ~/.basrch
+
+# Add the following lines at the end:
+alias canyonero_master='export ROS_HOSTNAME=ulaptop && export ROS_MASTER_URI=http://canyonero:11311'
+alias canyonero_ros_gpioDriver='cd ~/ros_catkin_ws/devel_isolated/canyonero_ros_drivers/lib/canyonero_ros_drivers && ./canyonero_ros_driver_node'
+alias canyonero_ros_camera='cd ~/ros_catkin_ws/devel_isolated/canyonero_ros_drivers/lib/canyonero_ros_drivers && ./canyonero_ros_live_node'
+```
+
+**Alternatively**, to run everything on one command use:
 
 ```sh
 $ cd ros_catkin_ws/src/canyonero_ros_drivers/
