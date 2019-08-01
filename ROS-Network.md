@@ -104,6 +104,8 @@ $ rostopic list
 
 ## 5.2.2. ROS network diagram:
 
+![network](https://github.com/CVH95/Canyonero/blob/master/docs/rosgraph_working_3.png)
+
 # 5.3. ROS control.
 
 ## 5.3.1. Example: Keyboard remote control.
