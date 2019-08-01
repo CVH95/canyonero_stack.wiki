@@ -7,7 +7,7 @@
  - PAN/TILT assembly for Pi camera.
  - 2 SG90 Micro Servos.
  - 2 DC motors.
- - CREATIVE 720 HD webcam.
+ - CREATIVE 720 HD USB webcam.
  - RPi UPS Power Pack.
  -  L298N H-Bridge.
  - HC-SR04 Ultrasonic sensor for obstacle detection.
