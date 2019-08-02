@@ -71,29 +71,46 @@ For the full schematics, see the [Robot Design](https://github.com/CVH95/Canyone
 The core code for controlling Canyonero is implemented in C++. There are also some basic scripts in python to quickly test different functionalities. To manipulate the GPIO pins with C++ we use WirinPi Library. Basically, GPIOs on WiringPi can be easily set up with the following code:
 
 ```c++
-int GPIOnumber = 18;
-int MotorGPIOnumber = 22;
+#include <wiringPi.h>
 
-int dutyCycleValue = 50; // in ms
+#define GPIOnumber 18
+#define MotorGPIOnumber 22
 
-// To set up WiringPi
-if(wiringPiSetupGpio() == -1)
+using namespace std;
+
+int main()
 {
+  int dutyCycleValue = 50; // in ms
+
+  // To set up WiringPi
+  if(wiringPiSetupGpio() == -1)
+  {
 	return -1;
+  }
+
+  // To define the function of the given pin (OUTPUT (motor, leds..) / INPUT (sensor))
+  pinMode(GPIOnumber, OUTPUT);
+  pinMode(MotorGPIOnumber, OUTPUT);
+
+  // If needed, to create a software based PWM (like to drive motors)
+  softPwmCreate(MotorGPIOnumber, 0 , 200); // from 0 to 200 ms cycle
+  
+  // Run for some time
+  for(int i=0; i<1000; i++)
+  { 
+     // To set the value of the pin (LOW=0 / HIGH=1)
+     digitalWrite(GPIOnumber, 0);
+
+     // To change the duty cycle of the PWM
+     softPwmWrite(MotorGPIOnumber, dutyCycleValue);
+  }
+
+  // Clean up GPIOs by setting them back to INPUT
+  pinMode(GPIOnumber, INPUT);
+  pinMode(MotorGPIOnumber, INPUT);
+
+  return 0;
 }
-
-// To define the function of the given pin (OUTPUT (motor, leds..) / INPUT (sensor))
-pinMode(GPIOnumber, OUTPUT);
-pinMode(MotorGPIOnumber, OUTPUT);
-
-// If needed, to create a software based PWM (like to drive motors)
-softPwmCreate(MotorGPIOnumber, 0 , 200); // from 0 to 200 ms cycle
-
-// To set the value of the pin (LOW=0 / HIGH=1)
-digitalWrite(GPIOnumber, 0);
-
-// To change the duty cycle of the PWM
-softPwmWrite(MotorGPIOnumber, dutyCycleValue);
 ```
 
 Check out the class **gpioControl** in _include/gpioControl.h_ and _src/gpioControl.cpp_.
