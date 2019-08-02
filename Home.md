@@ -12,7 +12,7 @@ This guide assumes that the robot's Raspberry Pi is running on **Raspbian Stretc
 - **Contents:** 
    1. Robot Design.
    2. Installing ROS on Raspberry Pi.
-   3. Basic commands.
+   3. Basic commands (robot control).
    4. WebApp Control (Python & Flask).
    5. ROS Control (C++ pkgs).
 
