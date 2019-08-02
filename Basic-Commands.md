@@ -20,7 +20,7 @@ Installation of ROS packages is addressed on the [next page](https://github.com/
 
 # 3.2. Handling RPi GPIO Pins.
 
-For the full schematics, see the [previous page](https://github.com/CVH95/Canyonero/wiki/Robot-Design) of the wiki.
+For the full schematics, see the [Robot Design](https://github.com/CVH95/Canyonero/wiki/Robot-Design) page of the wiki.
 
 ## 3.2.1. Motors.
 
