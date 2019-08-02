@@ -60,11 +60,43 @@ For the full schematics, see the [Robot Design](https://github.com/CVH95/Canyone
   - ECHO: **GPIO 6**.
   - GND: **GND (Pin #39 on the RPI)**.
 
-** White LEDs**
+**White LEDs**
 
   - Right LED: **GPIO 21**.
   - Left LED: **GPIO 13**.
   - GND: **GND (Pin #34 on the RPI)**.
+
+## 3.2.3. Software handling.
+
+The core code for controlling Canyonero is implemented in C++. There are also some basic scripts in python to quickly test different functionalities. To manipulate the GPIO pins with C++ we use WirinPi Library. Basically, GPIOs on WiringPi can be easily set up with the following code:
+
+```c++
+int GPIOnumber = 18;
+int MotorGPIOnumber = 22;
+
+int dutyCycleValue = 50; // in ms
+
+// To set up WiringPi
+if(wiringPiSetupGpio() == -1)
+{
+	return -1;
+}
+
+// To define the function of the given pin (OUTPUT (motor, leds..) / INPUT (sensor))
+pinMode(GPIOnumber, OUTPUT);
+pinMode(MotorGPIOnumber, OUTPUT);
+
+// If needed, to create a software based PWM (like to drive motors)
+softPwmCreate(MotorGPIOnumber, 0 , 200); // from 0 to 200 ms cycle
+
+// To set the value of the pin (LOW=0 / HIGH=1)
+digitalWrite(GPIOnumber, 0);
+
+// To change the duty cycle of the PWM
+softPwmWrite(MotorGPIOnumber, dutyCycleValue);
+```
+
+Check out the class **gpioControl** in _include/gpioControl.h_ and _src/gpioControl.cpp_.
 
 # 3.3. Video Stream.
 
