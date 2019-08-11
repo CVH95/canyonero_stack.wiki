@@ -117,7 +117,7 @@ Check out the class **gpioControl** in _include/gpioControl.h_ and _src/gpioCont
 
 # 3.3. Video Stream.
 
-Video streaming is supported through OpenCV's videoCapture. Input number for the USB camera is **0: (_VideoCapture cap; cap.open(0)._** The webApp transmits on real time. On ROS, the frame rate depends on the loop rate set for ros::spin(). At least, a minimum 20 Hz rate is required for a decent streaming. Less than that, the subscriber shows the stream with significant delay. 
+Video streaming is supported through OpenCV's videoCapture. Input number for the USB camera is **0: (_VideoCapture cap; cap.open(0))._** The webApp transmits on real time. On ROS, the frame rate depends on the loop rate set for ros::spin(). At least, a minimum 20 Hz rate is required for a decent streaming. Less than that, the subscriber shows the stream with significant delay. 
 
 The ROS drivers do not perform any image processing, further than compressing the resolution to 600x480. Leave all processing to the control node. However, for heavy processing (like detection algorithms), reducing the loop rate might be a good thing.
 
